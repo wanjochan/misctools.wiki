@@ -12,6 +12,7 @@ ls -al
 sh download_pkg.sh nginx
 sh download_pkg.sh php-fpm
 sh download_pkg.sh mysql-server
+sh download_pkg.sh libsodium-dev
 
 #
 for f in *.deb ; do
