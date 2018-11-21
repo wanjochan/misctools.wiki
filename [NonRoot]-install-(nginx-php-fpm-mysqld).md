@@ -70,7 +70,7 @@ error_log  $SVRT_RUN/error.log error;
 worker_rlimit_nofile 8192;
 #include /etc/nginx/modules-enabled/*.conf;
 events {
-  worker_connections  4096;  ## Default: 1024
+#  worker_connections  4096;  ## Default: 1024
 }
 http {
 access_log  $SVRT_RUN/access.log;
@@ -96,7 +96,7 @@ include        $SVRT_SOFT/etc/nginx/fastcgi_params;
 }
 TTT
 grep -Ev "^$|#" $SVRT_SOFT/etc/nginx.conf 
-$SVRT_SOFT/usr/sbin/nginx -q -T -g "error_log /dev/stderr;" -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
+$SVRT_SOFT/usr/sbin/nginx -q -T -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 
 ```
 
@@ -107,27 +107,4 @@ $SVRT_SOFT/usr/sbin/nginx -q -T -g "error_log /dev/stderr;" -p $SVRT_RUN -c $SVR
 source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$PHPFPMVER -F --fpm-config $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
 # nginx
 source env.sh 8888 && $SVRT_SOFT/usr/sbin/nginx -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
-```
-
-# TODO
-
-```
-# TODO more config
-#        sendfile on;
-#        tcp_nopush on;
-#        tcp_nodelay on;
-#        keepalive_timeout 65;
-#        types_hash_max_size 2048;
-#        # server_tokens off;
-#        # server_names_hash_bucket_size 64;
-#        # server_name_in_redirect off;
-#        include /etc/nginx/mime.types;
-#        default_type application/octet-stream;
-#        gzip on;
-#        # gzip_vary on;
-#        # gzip_proxied any;
-#        # gzip_comp_level 6;
-#        # gzip_buffers 16 8k;
-#        # gzip_http_version 1.1;
-#        # gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
 ```
