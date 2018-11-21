@@ -17,5 +17,5 @@ sh download_pkg.sh mysql-server
 for f in *.deb ; do
 dpkg -x $f $HOME/nginx-phpfpm-mysql
 done
-
+ls -al *.deb
 ```
