@@ -15,8 +15,16 @@ sh download_pkg.sh mysql-server
 sh download_pkg.sh libsodium-dev
 
 #
-for f in *.deb ; do
-dpkg -x $f $HOME/nginx-phpfpm-mysql
-done
+export SVRT=$HOME/nginx-phpfpm-mysql
 ls -al *.deb
+for f in *.deb ; do
+dpkg -x $f $SVRT
+done
+
+export LD_LIBRARY_PATH=$SVRT/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+echo $LD_LIBRARY_PATH
+
+#
+$SVRT/usr/sbin/php-fpm7.2 -h
+
 ```
