@@ -5,6 +5,8 @@ export SVRT=$HOME/nginx-phpfpm-mysql
 mkdir -p $HOME/var
 export LD_LIBRARY_PATH=$SVRT/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 echo $LD_LIBRARY_PATH
+export PHPFPMVER=7.2
+export 
 ```
 
 # download and extract
@@ -36,21 +38,21 @@ done
 
 ```
 # tune config (fpm)
-sed "s#^include\s*=.*#include=$SVRT/etc/php/7.2/fpm/pool.d/*.conf#g" -i $SVRT/etc/php/7.2/fpm/php-fpm.conf
-sed "s#^error_log\s*=.*#error_log=$HOME/run#g" -i $SVRT/etc/php/7.2/fpm/php-fpm.conf
-sed "s#^pid\s*=.*#pid=$HOME/run#g" -i $SVRT/etc/php/7.2/fpm/php-fpm.conf
-sed "s#^listen\s*=.*#listen=$HOME/run#g" -i $SVRT/etc/php/7.2/fpm/pool.d/www.conf
-sed "s#^user\s*=.*#user=$USER#g" -i $SVRT/etc/php/7.2/fpm/pool.d/www.conf
-sed "s#^group\s*=.*#group=$USER#g" -i $SVRT/etc/php/7.2/fpm/pool.d/www.conf
-sed "s#^listen.owner\s*=.*#listen.owner=$USER#g" -i $SVRT/etc/php/7.2/fpm/pool.d/www.conf
-sed "s#^listen.group\s*=.*#listen.group=$USER#g" -i $SVRT/etc/php/7.2/fpm/pool.d/www.conf
-#grep -Evn "^$|;" $SVRT/etc/php/7.2/fpm/php-fpm.conf 
-grep -Ev "^$|;" $SVRT/etc/php/7.2/fpm/php-fpm.conf 
-grep -Ev "^$|;" $SVRT/etc/php/7.2/fpm/pool.d/*
+sed "s#^include\s*=.*#include=$SVRT/etc/php/$PHPFPMVER/fpm/pool.d/*.conf#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
+sed "s#^error_log\s*=.*#error_log=$HOME/run#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
+sed "s#^pid\s*=.*#pid=$HOME/run#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
+sed "s#^listen\s*=.*#listen=$HOME/run#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
+sed "s#^user\s*=.*#user=$USER#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
+sed "s#^group\s*=.*#group=$USER#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
+sed "s#^listen.owner\s*=.*#listen.owner=$USER#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
+sed "s#^listen.group\s*=.*#listen.group=$USER#g" -i $SVRT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
+#grep -Evn "^$|;" $SVRT/etc/php/$PHPFPMVER/fpm/php-fpm.conf 
+grep -Ev "^$|;" $SVRT/etc/php/$PHPFPMVER/fpm/php-fpm.conf 
+grep -Ev "^$|;" $SVRT/etc/php/$PHPFPMVER/fpm/pool.d/*
 ```
 
 # run
 
 ```
-$SVRT/usr/sbin/php-fpm7.2 -F --fpm-config $SVRT/etc/php/7.2/fpm/php-fpm.conf
+$SVRT/usr/sbin/php-fpm$PHPFPMVER -F --fpm-config $SVRT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
 ```
