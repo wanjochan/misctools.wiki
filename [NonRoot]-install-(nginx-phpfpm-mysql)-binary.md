@@ -1,7 +1,10 @@
 ```
 cat > download_pkg.sh <<TTT
 PACKAGE=\$*
-apt-get download \$PACKAGE && apt-cache depends -i \$PACKAGE | awk '/Depends:/ {print \$2}' | xargs  apt-get download
+apt-get download \$PACKAGE && \
+apt-cache depends -i \$PACKAGE | \
+awk '/Depends:/ {print \$2}' | \
+xargs  apt-get download
 TTT
 
 cat download_pkg.sh
