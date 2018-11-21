@@ -1,9 +1,3 @@
-# 13.239.119.20
-* aws,sydney,
-wjc => I_
-
-# nginx-phpfpm-mysql
-
 cat > download_pkg.sh <<TTT
 PACKAGE=\$*
 apt-get download \$PACKAGE && \
