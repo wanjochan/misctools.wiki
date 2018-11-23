@@ -55,6 +55,7 @@ sed "s#^user\s*=.*#user=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www
 sed "s#^group\s*=.*#group=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
 sed "s#^listen.owner\s*=.*#listen.owner=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
 sed "s#^listen.group\s*=.*#listen.group=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
+sed "s#^pm.max_children\s*=.*#pm.max_children=64#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
 #grep -Evn "^$|;" $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf 
 grep -Ev "^$|;" $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf 
 grep -Ev "^$|;" $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/*
