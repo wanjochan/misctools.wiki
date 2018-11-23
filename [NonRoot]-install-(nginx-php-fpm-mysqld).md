@@ -6,7 +6,7 @@ export SVRT_PORT=\$*
 export SVRT=\$HOME/server\$SVRT_PORT
 export SVRT_SOFT=\$SVRT/soft
 export SVRT_RUN=\$SVRT/run
-export SVRT_WEB=\$SVRT/web
+export SVRT_WEB=\$SVRT-web
 mkdir -p \$SVRT_RUN
 mkdir -p \$SVRT_WEB
 #export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$LD_LIBRARY_PATH"
@@ -30,10 +30,8 @@ echo LD_LIBRARY_PATH=$LD_LIBRARY_PATH
 ```
 cat > download_pkg.sh <<TTT
 PACKAGE=\$*
-apt-get download \$PACKAGE && \
-apt-cache depends -i --recurse \$PACKAGE | \
-awk '/Depends:/ {print \$2}' | \
-xargs  apt-get download
+apt-get download \$PACKAGE
+apt-cache depends -i \$PACKAGE | awk '/Depends:/ {print \$2}' | xargs  apt-get download
 TTT
 
 rm *.deb
@@ -42,6 +40,8 @@ cat download_pkg.sh
 sh download_pkg.sh nginx-light
 #sh download_pkg.sh nginx-full
 #
+#apt-get download libsodium-dev
+#apt-get download libsodium23
 sh download_pkg.sh php$VER_PHPFPM-fpm
 #apt-get download mysql-server-core-$VER_MYSQLD
 sh download_pkg.sh mysql-server-core-$VER_MYSQLD
@@ -49,9 +49,12 @@ sh download_pkg.sh mysql-server-core-$VER_MYSQLD
 apt-get download mysql-server-$VER_MYSQLD
 #sh download_pkg.sh mysql-client-$VER_MYSQLD
 apt-get download mysql-client-$VER_MYSQLD
-apt-get download libaio-dev
+#apt-get download libaio-dev
+apt-get download php$VER_PHPFPM-mysql
+#apt-get download php-mysqli
 ls -al *.deb
 
+mkdir -p $SVRT_SOFT
 for f in *.deb ; do
 dpkg -x $f $SVRT_SOFT
 done
@@ -60,6 +63,8 @@ ls $SVRT_SOFT
 
 # tune config
 ## fpm
+
+## TODO using var later
 sed "s#^include\s*=.*#include=$SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/*.conf#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
 sed "s#^error_log\s*=.*#error_log=$SVRT_RUN/phpfpm.log#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
 sed "s#^pid\s*=.*#pid=$SVRT_RUN/phpfpm.pid#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
@@ -72,9 +77,23 @@ sed "s#^pm.max_children\s*=.*#pm.max_children=64#g" -i $SVRT_SOFT/etc/php/$VER_P
 
 sed "s#^lc-messages-dir\s*=.*#lc-messages-dir=$SVRT_SOFT/usr/share/mysql#g" -i  $SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
 
+###ln -s $SVRT_SOFT/usr/share/php7.2-mysql/mysql/mysqli.ini $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/
+###cat >> $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf <<LLL
+###
+###extension_dir=$SVRT_SOFT/usr/lib/php/20170718/
+###LLL
+
+#cat >> $SVRT_SOFT/usr/lib/php/7.2/php.ini-development <<LLL
+#
+#extension_dir=$SVRT_SOFT/usr/lib/php/20170718/
+#LLL
+
+
 #grep -Evn "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf 
-grep -Ev "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf 
 grep -Ev "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/*
+grep -Ev "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf 
+
+grep -Ev "^$|;" $SVRT_SOFT/usr/lib/php/7.2/php.ini-production
 
 ## nginx
 source env.sh 8888
@@ -103,11 +122,14 @@ server_name ips.partner.net.au;
 location ~ \.php$ {
 root           $SVRT_WEB;
 fastcgi_pass  unix:$SVRT_RUN/phpfpm.sock;
-try_files $uri /index.php =404;
+#try_files $uri /404.php =404;
 fastcgi_split_path_info ^(.+\.php)(/.+)$;
 fastcgi_index  index.php;
 fastcgi_param  SCRIPT_FILENAME  \$document_root\$fastcgi_script_name;
 include        $SVRT_SOFT/etc/nginx/fastcgi_params;
+}
+location / {
+root $SVRT_WEB;
 }
 }
 }
@@ -121,7 +143,19 @@ $SVRT_SOFT/usr/sbin/nginx -q -T -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 
 ```
 # fpm
-source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
+#source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
+#source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_SOFT/usr/lib/php/7.2/php.ini-production
+
+cp $SVRT_SOFT/usr/lib/php/7.2/php.ini-development $SVRT_RUN/php.ini
+cat >> $SVRT_RUN/php.ini <<LLL
+
+extension=mysqlnd.so
+extension=mysqli.so
+LLL
+source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_RUN/php.ini
+
+##source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -i
+
 # nginx
 source env.sh 8888 && $SVRT_SOFT/usr/sbin/nginx -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 ```
