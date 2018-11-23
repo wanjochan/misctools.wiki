@@ -1,6 +1,9 @@
 # env
 
 ```
+export SVRT_PORT=8888
+
+
 cat > env.sh <<TT1
 export SVRT_PORT=\$*
 export SVRT=\$HOME/server\$SVRT_PORT
@@ -17,7 +20,7 @@ export VER_MYSQLD=5.7
 TT1
 
 echo SVRT_SOFT=$SVRT_SOFT
-source env.sh 8888
+source env.sh $SVRT_PORT
 echo SVRT_PORT=$SVRT_PORT
 echo SVRT_SOFT=$SVRT_SOFT
 echo VER_PHPFPM=$VER_PHPFPM
@@ -96,7 +99,7 @@ grep -Ev "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
 grep -Ev "^$|;" $SVRT_SOFT/usr/lib/php/7.2/php.ini-production
 
 ## nginx
-source env.sh 8888
+source env.sh $SVRT_PORT
 cat > $SVRT_SOFT/etc/nginx.conf <<TTT
 daemon off;
 #user $USER $USER;
@@ -143,8 +146,8 @@ $SVRT_SOFT/usr/sbin/nginx -q -T -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 
 ```
 # fpm
-#source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
-#source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_SOFT/usr/lib/php/7.2/php.ini-production
+#source env.sh $SVRT_PORT && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
+#source env.sh $SVRT_PORT && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_SOFT/usr/lib/php/7.2/php.ini-production
 
 cp $SVRT_SOFT/usr/lib/php/7.2/php.ini-development $SVRT_RUN/php.ini
 cat >> $SVRT_RUN/php.ini <<LLL
@@ -152,12 +155,12 @@ cat >> $SVRT_RUN/php.ini <<LLL
 extension=mysqlnd.so
 extension=mysqli.so
 LLL
-source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_RUN/php.ini
+source env.sh $SVRT_PORT && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_RUN/php.ini
 
-##source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -i
+##source env.sh $SVRT_PORT && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -i
 
 # nginx
-source env.sh 8888 && $SVRT_SOFT/usr/sbin/nginx -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
+source env.sh $SVRT_PORT && $SVRT_SOFT/usr/sbin/nginx -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 ```
 
 # mysql (e.g.)
@@ -177,7 +180,7 @@ $SVRT_SOFT/usr/sbin/mysqld --no-defaults \
 # TODO and default files
 --basedir=$SVRT_SOFT \
 
-#rm -Rf /data/data8888/datadir/
+#rm -Rf /data/data$SVRT_PORT/datadir/
 #$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
 #--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
 #--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
