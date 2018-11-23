@@ -9,14 +9,20 @@ export SVRT_RUN=\$SVRT/run
 export SVRT_WEB=\$SVRT/web
 mkdir -p \$SVRT_RUN
 mkdir -p \$SVRT_WEB
-export LD_LIBRARY_PATH=\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$LD_LIBRARY_PATH
-export PHPFPMVER=7.2
+#export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$SVRT_SOFT/lib/x86_64-linux-gnu"
+export VER_PHPFPM=7.2
+export VER_MYSQLD=5.7
+#export VER_NGINX=
 TT1
 
 echo SVRT_SOFT=$SVRT_SOFT
 source env.sh 8888
 echo SVRT_PORT=$SVRT_PORT
 echo SVRT_SOFT=$SVRT_SOFT
+echo VER_PHPFPM=$VER_PHPFPM
+echo VER_MYSQLD=$VER_MYSQLD
+echo LD_LIBRARY_PATH=$LD_LIBRARY_PATH
 ```
 
 # download and extract
@@ -25,18 +31,25 @@ echo SVRT_SOFT=$SVRT_SOFT
 cat > download_pkg.sh <<TTT
 PACKAGE=\$*
 apt-get download \$PACKAGE && \
-apt-cache depends -i \$PACKAGE | \
+apt-cache depends -i --recurse \$PACKAGE | \
 awk '/Depends:/ {print \$2}' | \
 xargs  apt-get download
 TTT
 
 rm *.deb
 cat download_pkg.sh
+#
 sh download_pkg.sh nginx-light
 #sh download_pkg.sh nginx-full
-sh download_pkg.sh php-fpm
-sh download_pkg.sh mysql-server
-sh download_pkg.sh libsodium-dev
+#
+sh download_pkg.sh php$VER_PHPFPM-fpm
+#apt-get download mysql-server-core-$VER_MYSQLD
+sh download_pkg.sh mysql-server-core-$VER_MYSQLD
+#sh download_pkg.sh mysql-server-$VER_MYSQLD
+apt-get download mysql-server-$VER_MYSQLD
+#sh download_pkg.sh mysql-client-$VER_MYSQLD
+apt-get download mysql-client-$VER_MYSQLD
+apt-get download libaio-dev
 ls -al *.deb
 
 for f in *.deb ; do
@@ -47,18 +60,21 @@ ls $SVRT_SOFT
 
 # tune config
 ## fpm
-sed "s#^include\s*=.*#include=$SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/*.conf#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
-sed "s#^error_log\s*=.*#error_log=$SVRT_RUN/phpfpm.log#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
-sed "s#^pid\s*=.*#pid=$SVRT_RUN/phpfpm.pid#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
-sed "s#^listen\s*=.*#listen=$SVRT_RUN/phpfpm.sock#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
-sed "s#^user\s*=.*#user=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
-sed "s#^group\s*=.*#group=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
-sed "s#^listen.owner\s*=.*#listen.owner=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
-sed "s#^listen.group\s*=.*#listen.group=$USER#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
-sed "s#^pm.max_children\s*=.*#pm.max_children=64#g" -i $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/www.conf
-#grep -Evn "^$|;" $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf 
-grep -Ev "^$|;" $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf 
-grep -Ev "^$|;" $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/pool.d/*
+sed "s#^include\s*=.*#include=$SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/*.conf#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
+sed "s#^error_log\s*=.*#error_log=$SVRT_RUN/phpfpm.log#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
+sed "s#^pid\s*=.*#pid=$SVRT_RUN/phpfpm.pid#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
+sed "s#^listen\s*=.*#listen=$SVRT_RUN/phpfpm.sock#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/www.conf
+sed "s#^user\s*=.*#user=$USER#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/www.conf
+sed "s#^group\s*=.*#group=$USER#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/www.conf
+sed "s#^listen.owner\s*=.*#listen.owner=$USER#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/www.conf
+sed "s#^listen.group\s*=.*#listen.group=$USER#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/www.conf
+sed "s#^pm.max_children\s*=.*#pm.max_children=64#g" -i $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/www.conf
+
+sed "s#^lc-messages-dir\s*=.*#lc-messages-dir=$SVRT_SOFT/usr/share/mysql#g" -i  $SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
+
+#grep -Evn "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf 
+grep -Ev "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf 
+grep -Ev "^$|;" $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/pool.d/*
 
 ## nginx
 source env.sh 8888
@@ -101,11 +117,67 @@ $SVRT_SOFT/usr/sbin/nginx -q -T -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 
 ```
 
-# run
+# run (nginx+php-fpm)
 
 ```
 # fpm
-source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$PHPFPMVER -F --fpm-config $SVRT_SOFT/etc/php/$PHPFPMVER/fpm/php-fpm.conf
+source env.sh 8888 && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf
 # nginx
 source env.sh 8888 && $SVRT_SOFT/usr/sbin/nginx -p $SVRT_RUN -c $SVRT_SOFT/etc/nginx.conf
 ```
+
+# mysql (e.g.)
+
+```
+
+$SVRT_SOFT/usr/bin/mysqld_safe --help
+
+$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=/data/data$SVRT_PORT/datadir/ \
+--secure-file-priv=$SVRT_RUN \
+--user=$USER --explicit_defaults_for_timestamp \
+--verbose --help
+
+# TODO and default files
+--basedir=$SVRT_SOFT \
+
+#rm -Rf /data/data8888/datadir/
+#$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+#--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+#--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+#--datadir=/data/data$SVRT_PORT/datadir/ \
+#--initialize-insecure --user=$USER --explicit_defaults_for_timestamp
+#ls -al /data/data$SVRT_PORT/datadir/
+
+# start
+$SVRT_SOFT/usr/bin/mysqld_safe --no-defaults \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=/data/data$SVRT_PORT/datadir/ \
+--secure-file-priv=$SVRT_RUN \
+-P $((SVRT_PORT+1)) \
+--user=$USER --explicit_defaults_for_timestamp
+
+# shutdown - ip
+$SVRT_SOFT/usr/bin/mysqladmin \
+--host=127.0.0.1 \
+--port=$((SVRT_PORT+1)) \
+--user=root -p \
+shutdown
+
+# shutdown - sock
+$SVRT_SOFT/usr/bin/mysqladmin \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--user=root -p \
+shutdown
+
+# variables
+$SVRT_SOFT/usr/bin/mysqladmin \
+--host=127.0.0.1 \
+--port=$((SVRT_PORT+1)) \
+--user=root -p \
+variables
+
+```
+
