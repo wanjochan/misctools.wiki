@@ -4,9 +4,9 @@ port        = 3308
 socket      = /tmp/mysql3308.sock
 
 [mysqld]
-port    = 3308 #注意
-socket  = /tmp/mysql3308.sock #注意
-datadir = /usr/local/mysql3308/data #注意
+port    = 3308
+socket  = /tmp/mysql3308.sock
+datadir = /usr/local/mysql3308/data
 skip-external-locking
 key_buffer_size = 32M
 max_allowed_packet = 1M
@@ -20,8 +20,8 @@ thread_cache_size = 16
 query_cache_size = 16M
 tmp_table_size = 32M
 
-log-error = /usr/local/mysql3308/mysql3308_error.log #注意
-pid-file = /usr/local/mysql3308/mysql3308.pid #注意
+log-error = /usr/local/mysql3308/mysql3308_error.log
+pid-file = /usr/local/mysql3308/mysql3308.pid
 
 explicit_defaults_for_timestamp = true
 #skip-networking
@@ -36,9 +36,9 @@ expire_logs_days = 10
 early-plugin-load = ""
 
 default_storage_engine = InnoDB
-innodb_data_home_dir = /usr/local/mysql3308/data #注意
+innodb_data_home_dir = /usr/local/mysql3308/data
 innodb_data_file_path = ibdata1:10M:autoextend
-innodb_log_group_home_dir = /usr/local/mysql3308/data #注意
+innodb_log_group_home_dir = /usr/local/mysql3308/data
 innodb_buffer_pool_size = 128M
 innodb_log_file_size = 32M
 innodb_log_buffer_size = 8M
@@ -60,4 +60,5 @@ write_buffer = 2M
 
 [mysqlhotcopy]
 interactive-timeout
+
 ```
