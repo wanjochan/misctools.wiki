@@ -12,6 +12,7 @@ ls -al ../build/bin/
 # TODO (me)
 
 * build jerry-silent
+* build jerry-vm as size-shrinked down
 * build jerry-bin busybox-like
 * add jerry-plus syntax of SAO/JIT/c/etc.
 * support arch.bin output... with .bc
