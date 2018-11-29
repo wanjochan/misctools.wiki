@@ -9,9 +9,10 @@ ls -al ../build/bin/
 ../build/bin/jerry --exec-snapshot hello.bc
 ```
 
-# TODO
+# TODO (me)
 
 * build jerry-silent
+* build jerry-bin busybox-like
 * add jerry-plus syntax of SAO/JIT/c/etc.
 * support arch.bin output... with .bc
 * test with binary/bc modules
