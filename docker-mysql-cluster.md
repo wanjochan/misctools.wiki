@@ -29,13 +29,16 @@ TTT
 sh download_pkg.sh mysql-cluster-community-server
 ls -al *.deb
 
-export SVRT_SOFT=$PWD/soft
+export SVRT_PORT=8888
+export SVRT_SOFT=./server${SVRT_PORT}/soft
 mkdir -p $SVRT_SOFT
 for f in *.deb ; do
 dpkg -x $f $SVRT_SOFT
 done
 echo SVRT_SOFT=$SVRT_SOFT
 #ls $SVRT_SOFT
+ls -al $SVRT_SOFT/usr/bin/mysqld_safe
+$SVRT_SOFT/usr/bin/mysqld_safe --help
 ```
 
 # test only
