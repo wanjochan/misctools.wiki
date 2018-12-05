@@ -27,10 +27,13 @@ apt-cache depends -i \$PACKAGE | awk '/Depends:\s\w/ {print \$2}' | xargs  apt-g
 TTT
 #sh download_pkg.sh mysql-client
 sh download_pkg.sh mysql-cluster-community-server
+sh download_pkg.sh mysql-cluster-community-management-server
+sh download_pkg.sh mysql-cluster-community-data-node
+
 ls -al *.deb
 
 export SVRT_PORT=8888
-export SVRT_SOFT=./server${SVRT_PORT}/soft
+export SVRT_SOFT=$HOME/server${SVRT_PORT}/soft
 mkdir -p $SVRT_SOFT
 for f in *.deb ; do
 dpkg -x $f $SVRT_SOFT
