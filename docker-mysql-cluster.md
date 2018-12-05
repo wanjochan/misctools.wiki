@@ -1,6 +1,8 @@
 ```
 
 apt-get install -y lsb-release
+VER_LSB_REL=$(lsb_release -sc)
+VER_MYSQL_CLUSTER=7.6
 
 #VER_MYSQL_APT_CONFIG=0.8.11-1
 ### find config deb at official website https://dev.mysql.com/downloads/repo/apt/
@@ -10,6 +12,16 @@ apt-get install -y lsb-release
 
 echo "deb http://repo.mysql.com/apt/debian $(lsb_release -sc) mysql-cluster-7.6" | \
     tee /etc/apt/sources.list.d/mysql.list
-apt update
+apt-get update
+
+cat >/etc/apt/sources.list.d/mysql.list <<EEE
+deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-apt-config
+deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-cluster-7.6
+deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-tools  
+EEE
+
+apt-get update
+
+sh download_pkg.sh mysql-cluster-community-server
 
 ```
