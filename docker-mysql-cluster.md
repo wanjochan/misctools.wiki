@@ -13,6 +13,11 @@ export VER_MYSQL_CLUSTER=7.6
 export VER_MYSQL=5.7
 export KEY_APT=8C718D3B5072E1F5
 
+export SVRT_SOFT=$HOME/server${SVRT_PORT}/soft
+mkdir -p $SVRT_SOFT
+export SVRT_RUN=\$SVRT/run
+mkdir -p \$SVRT_RUN
+
 cat > /etc/apt/sources.list.d/mysql.list <<EEE
 deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-apt-config
 deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-cluster-${VER_MYSQL_CLUSTER}
@@ -38,8 +43,6 @@ sh download_pkg.sh mysql-cluster-community-data-node
 
 ls -al *.deb
 
-export SVRT_SOFT=$HOME/server${SVRT_PORT}/soft
-mkdir -p $SVRT_SOFT
 for f in *.deb ; do
 dpkg -x $f $SVRT_SOFT
 done
