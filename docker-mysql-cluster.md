@@ -13,10 +13,28 @@ export VER_MYSQL_CLUSTER=7.6
 export VER_MYSQL=5.7
 export KEY_APT=8C718D3B5072E1F5
 
-export SVRT_SOFT=$HOME/server${SVRT_PORT}/soft
-mkdir -p $SVRT_SOFT
+cat > env.sh <<TT1
+export SVRT_PORT=\$*
+export SVRT=\$HOME/server\$SVRT_PORT
+export SVRT_SOFT=\$SVRT/soft
 export SVRT_RUN=\$SVRT/run
+export SVRT_WEB=\$SVRT-web
 mkdir -p \$SVRT_RUN
+mkdir -p \$SVRT_WEB
+#export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$SVRT_SOFT/lib/x86_64-linux-gnu"
+export VER_PHPFPM=7.2
+export VER_MYSQLD=5.7
+#export VER_NGINX=
+TT1
+
+echo SVRT_SOFT=$SVRT_SOFT
+source env.sh $SVRT_PORT
+echo SVRT_PORT=$SVRT_PORT
+echo SVRT_SOFT=$SVRT_SOFT
+echo VER_PHPFPM=$VER_PHPFPM
+echo VER_MYSQLD=$VER_MYSQLD
+echo LD_LIBRARY_PATH=$LD_LIBRARY_PATH
 
 cat > /etc/apt/sources.list.d/mysql.list <<EEE
 deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-apt-config
