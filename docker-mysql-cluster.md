@@ -41,14 +41,27 @@ dpkg -x $f $SVRT_SOFT
 done
 echo SVRT_SOFT=$SVRT_SOFT
 #ls $SVRT_SOFT
+sed "s#^lc-messages-dir\s*=.*#lc-messages-dir=$SVRT_SOFT/usr/share/mysql#g" -i  $SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
 ls -al $SVRT_SOFT/usr/bin/mysqld_safe
 $SVRT_SOFT/usr/bin/mysqld_safe --help
 ```
 
-# run
+# init db
 
 ```
-sed "s#^lc-messages-dir\s*=.*#lc-messages-dir=$SVRT_SOFT/usr/share/mysql#g" -i  $SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
+mkdir -p /data/data$SVRT_PORT
+#rm -rf /data/data$SVRT_PORT/datadir/
+$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=/data/data$SVRT_PORT/datadir/ \
+--initialize-insecure --user=$USER --explicit_defaults_for_timestamp
+ls -al /data/data$SVRT_PORT/datadir/
+```
+
+# start
+
+```
 
 #$SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
 
@@ -61,7 +74,27 @@ $SVRT_SOFT/usr/sbin/mysqld --no-defaults \
 --verbose --help
 
 ```
+# stop
+```
+$SVRT_SOFT/usr/bin/mysqladmin \
+--host=127.0.0.1 \
+--port=$((SVRT_PORT+1)) \
+--user=root -p \
 
+shutdown
+$SVRT_SOFT/usr/bin/mysqladmin \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--user=root -p \
+shutdown
+```
+# test show var
+```
+$SVRT_SOFT/usr/bin/mysqladmin \
+--host=127.0.0.1 \
+--port=$((SVRT_PORT+1)) \
+--user=root -p \
+variables
+```
 # test only
 
 ```
