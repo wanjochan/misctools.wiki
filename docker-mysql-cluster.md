@@ -27,6 +27,6 @@ PACKAGE=\$*
 apt-get download \$PACKAGE
 apt-cache depends -i \$PACKAGE | awk '/Depends:/ {print \$2}' | xargs  apt-get download
 TTT
-sh download_pkg.sh mysql-cluster-community-server
-
+apt-get download mysql-client
+sh download_pkg.sh mysql-client
 ```
