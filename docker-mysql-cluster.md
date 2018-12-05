@@ -5,7 +5,7 @@
 
 cd $HOME
 rm -f /etc/apt/sources.list.d/mysql.list
-apt-get install -y lsb-release
+apt-get install -y lsb-release libaio1 libnuma1
 export VER_LSB_REL=$(lsb_release -sc)
 export VER_MYSQL_CLUSTER=7.6
 export KEY_APT=8C718D3B5072E1F5
