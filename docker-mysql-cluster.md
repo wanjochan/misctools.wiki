@@ -1,23 +1,21 @@
-```
-apt-get install -y lsb-release
-VER_LSB_REL=$(lsb_release -sc)
-VER_MYSQL_CLUSTER=7.6
+# latest
 
-#VER_MYSQL_APT_CONFIG=0.8.11-1
-### find config deb at official website https://dev.mysql.com/downloads/repo/apt/
-## wget https://dev.mysql.com/get/mysql-apt-config_0.8.11-1_all.deb
-#wget https://repo.mysql.com/mysql-apt-config_${VER_MYSQL_APT_CONFIG}_all.deb
-#dpkg -i mysql-apt-config_${VER_MYSQL_APT_CONFIG}_all.deb
-#echo "deb http://repo.mysql.com/apt/debian $(lsb_release -sc) mysql-cluster-7.6" | \
-#    tee /etc/apt/sources.list.d/mysql.list
+```
+rm -f /etc/apt/sources.list.d/mysql.list
+apt-get install -y lsb-release
+export VER_LSB_REL=$(lsb_release -sc)
+export VER_MYSQL_CLUSTER=7.6
+export KEY_APT=8C718D3B5072E1F5
 
 cat > /etc/apt/sources.list.d/mysql.list <<EEE
 deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-apt-config
 deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-cluster-${VER_MYSQL_CLUSTER}
 deb http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-tools  
+deb-src http://repo.mysql.com/apt/ubuntu/ xenial mysql-cluster-${VER_MYSQL_CLUSTER}
 EEE
 cat /etc/apt/sources.list.d/mysql.list
 
+apt-key adv --keyserver pgp.mit.edu --recv-keys ${KEY_APT}
 apt-get update
 
 rm -f *.deb
@@ -29,4 +27,18 @@ TTT
 #apt-get download mysql-client
 sh download_pkg.sh mysql-client
 sh download_pkg.sh mysql-cluster-community-server
+```
+
+# test only
+
+```
+
+#VER_MYSQL_APT_CONFIG=0.8.11-1
+### find config deb at official website https://dev.mysql.com/downloads/repo/apt/
+## wget https://dev.mysql.com/get/mysql-apt-config_0.8.11-1_all.deb
+#wget https://repo.mysql.com/mysql-apt-config_${VER_MYSQL_APT_CONFIG}_all.deb
+#dpkg -i mysql-apt-config_${VER_MYSQL_APT_CONFIG}_all.deb
+#echo "deb http://repo.mysql.com/apt/debian $(lsb_release -sc) mysql-cluster-7.6" | \
+#    tee /etc/apt/sources.list.d/mysql.list
+
 ```
