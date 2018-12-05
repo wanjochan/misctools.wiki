@@ -7,7 +7,7 @@ mysql_server_version represents the version of the MySQL Server on which the NDB
 
 cd $HOME
 rm -f /etc/apt/sources.list.d/mysql.list
-apt-get install -y lsb-release libaio1 libnuma1
+apt-get install -y lsb-release libaio1 libnuma1 libwrap0
 export VER_LSB_REL=$(lsb_release -sc)
 export VER_MYSQL_CLUSTER=7.6
 export VER_MYSQL=5.7
