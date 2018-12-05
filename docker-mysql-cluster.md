@@ -1,3 +1,5 @@
+mysql_server_version represents the version of the MySQL Server on which the NDB Cluster release is based. For all NDB Cluster 7.5 and NDB Cluster 7.6 releases, this is “5.7”. ndb_engine_version is the version of the NDB storage engine used by this release of the NDB Cluster software.  For 8.0, their version should be merged.  Please take NOTES!!
+
 # latest
 
 ```
