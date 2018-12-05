@@ -30,7 +30,7 @@ PACKAGE=\$*
 apt-get download \$PACKAGE
 apt-cache depends -i \$PACKAGE | awk '/Depends:\s\w/ {print \$2}' | xargs  apt-get download
 TTT
-#sh download_pkg.sh mysql-client
+sh download_pkg.sh mysql-client-$VER_MYSQL
 sh download_pkg.sh mysql-cluster-community-server
 sh download_pkg.sh mysql-cluster-community-management-server
 sh download_pkg.sh mysql-cluster-community-data-node
