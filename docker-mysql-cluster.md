@@ -107,16 +107,19 @@ $SVRT_SOFT/usr/bin/mysqld_safe --no-defaults \
 ```
 # stop
 ```
+## ip
 $SVRT_SOFT/usr/bin/mysqladmin \
 --host=127.0.0.1 \
 --port=$((SVRT_PORT+1)) \
 --user=root -p \
-
 shutdown
+
+## sock
 $SVRT_SOFT/usr/bin/mysqladmin \
 --socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
 --user=root -p \
 shutdown
+
 ```
 # test show var
 ```
