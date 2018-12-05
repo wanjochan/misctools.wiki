@@ -1,6 +1,7 @@
 # latest
 
 ```
+
 rm -f /etc/apt/sources.list.d/mysql.list
 apt-get install -y lsb-release
 export VER_LSB_REL=$(lsb_release -sc)
@@ -24,9 +25,17 @@ PACKAGE=\$*
 apt-get download \$PACKAGE
 apt-cache depends -i \$PACKAGE | awk '/Depends:\s\w/ {print \$2}' | xargs  apt-get download
 TTT
-#apt-get download mysql-client
-sh download_pkg.sh mysql-client
+#sh download_pkg.sh mysql-client
 sh download_pkg.sh mysql-cluster-community-server
+ls -al *.deb
+
+export SVRT_SOFT=$PWD/soft
+mkdir -p $SVRT_SOFT
+for f in *.deb ; do
+dpkg -x $f $SVRT_SOFT
+done
+echo SVRT_SOFT=$SVRT_SOFT
+#ls $SVRT_SOFT
 ```
 
 # test only
