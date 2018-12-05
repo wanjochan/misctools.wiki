@@ -1,7 +1,9 @@
 # latest
 
 ```
+#export SVRT_PORT=8888
 
+cd $HOME
 rm -f /etc/apt/sources.list.d/mysql.list
 apt-get install -y lsb-release
 export VER_LSB_REL=$(lsb_release -sc)
@@ -32,7 +34,6 @@ sh download_pkg.sh mysql-cluster-community-data-node
 
 ls -al *.deb
 
-export SVRT_PORT=8888
 export SVRT_SOFT=$HOME/server${SVRT_PORT}/soft
 mkdir -p $SVRT_SOFT
 for f in *.deb ; do
