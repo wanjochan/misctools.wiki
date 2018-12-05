@@ -75,3 +75,22 @@ $SVRT_SOFT/usr/sbin/mysqld --no-defaults \
 #    tee /etc/apt/sources.list.d/mysql.list
 
 ```
+
+# TODO
+
+https://downloads.mysql.com/docs/mysql-apt-repo-quick-guide-en.pdf
+```
+Appendix B: Installing MySQL Non-interactively with MySQL APT Repository
+For non-interactive installations of MySQL with the MySQL APT repository, answer the interactive
+questions asked by the server package by setting the relevant debconf variables in, for example, your
+installation script. These are the variables to set:
+• root_password: This is the root password for the server installation.
+• root_password_again: This is the root password, entered a second time for confirmation.
+The following are steps from a sample script that set the debconf variables and then install MySQL noninteractively
+by setting the environment variable DEBIAN_FRONTEND to noninteractive:
+shell> sudo debconf-set-selections <<< "mysql-community-server mysql-community-server/root-pass password mypassword"
+shell> sudo debconf-set-selections <<< "mysql-community-server mysql-community-server/re-root-pass password mypassword"
+shell> sudo DEBIAN_FRONTEND=noninteractive apt-get -y install mysql-server
+The password variables are erased automatically after MySQL has been installed, so they need to be set
+again if the installation is to be repeated.
+```
