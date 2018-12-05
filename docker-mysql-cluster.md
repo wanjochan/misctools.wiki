@@ -44,6 +44,14 @@ echo SVRT_SOFT=$SVRT_SOFT
 sed "s#^lc-messages-dir\s*=.*#lc-messages-dir=$SVRT_SOFT/usr/share/mysql#g" -i  $SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
 ls -al $SVRT_SOFT/usr/bin/mysqld_safe
 $SVRT_SOFT/usr/bin/mysqld_safe --help
+
+$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=/data/data$SVRT_PORT/datadir/ \
+--secure-file-priv=$SVRT_RUN \
+--user=$USER --explicit_defaults_for_timestamp \
+--verbose --help
 ```
 
 # init db
@@ -65,14 +73,12 @@ ls -al /data/data$SVRT_PORT/datadir/
 
 #$SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
 
-$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
---lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+$SVRT_SOFT/usr/bin/mysqld_safe --no-defaults \
 --socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
 --datadir=/data/data$SVRT_PORT/datadir/ \
 --secure-file-priv=$SVRT_RUN \
---user=$USER --explicit_defaults_for_timestamp \
---verbose --help
-
+-P $((SVRT_PORT+1)) \
+--user=$USER --explicit_defaults_for_timestamp
 ```
 # stop
 ```
