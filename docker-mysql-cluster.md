@@ -19,6 +19,9 @@ export SVRT=\$HOME/server\$SVRT_PORT
 export SVRT_SOFT=\$SVRT/soft
 export SVRT_RUN=\$SVRT/run
 export SVRT_WEB=\$SVRT-web
+#docker: map the folder to data in launch sh
+#export SVRT_DIR_DB=/data/data\$SVRT_PORT/datadir/
+#export SVRT_DIR_CLUSTER=/data/data\$SVRT_PORT/datadir/cluster/
 mkdir -p \$SVRT_RUN
 mkdir -p \$SVRT_WEB
 #export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$LD_LIBRARY_PATH"
