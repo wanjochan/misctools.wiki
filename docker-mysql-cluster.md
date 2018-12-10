@@ -151,6 +151,9 @@ variables
 * https://downloads.mysql.com/docs/mysql-apt-repo-quick-guide-en.pdf
 * https://dev.mysql.com/doc/refman/5.7/en/mysql-cluster-online-add-node-example.html
 
+# cluster ndb_mgmd
+
+$SVRT_SOFT/usr/sbin/ndb_mgmd -f cluster_config.ini --reload
 
 ```
 Appendix B: Installing MySQL Non-interactively with MySQL APT Repository
