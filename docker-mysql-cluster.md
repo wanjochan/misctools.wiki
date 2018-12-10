@@ -158,7 +158,7 @@ $SVRT_SOFT/usr/sbin/ndb_mgmd -f cluster_config.ini --reload
 
 # cluster mgmt client (ndb_mgm)
 
-ndb_mgm 127.0.0.1 1186
+$SVRT_SOFT/usr/bin/ndb_mgm 127.0.0.1 1186
 
 ```
 Appendix B: Installing MySQL Non-interactively with MySQL APT Repository
