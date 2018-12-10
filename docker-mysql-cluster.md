@@ -60,6 +60,7 @@ sh download_pkg.sh mysql-client-$VER_MYSQL
 sh download_pkg.sh mysql-server-core-$VER_MYSQL
 sh download_pkg.sh mysql-cluster-community-server
 sh download_pkg.sh mysql-cluster-community-management-server
+sh download_pkg.sh mysql-cluster-community-management-client
 sh download_pkg.sh mysql-cluster-community-data-node
 
 ls -al *.deb
