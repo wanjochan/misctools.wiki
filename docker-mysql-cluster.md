@@ -148,7 +148,10 @@ variables
 
 # TODO
 
-https://downloads.mysql.com/docs/mysql-apt-repo-quick-guide-en.pdf
+* https://downloads.mysql.com/docs/mysql-apt-repo-quick-guide-en.pdf
+* https://dev.mysql.com/doc/refman/5.7/en/mysql-cluster-online-add-node-example.html
+
+
 ```
 Appendix B: Installing MySQL Non-interactively with MySQL APT Repository
 For non-interactive installations of MySQL with the MySQL APT repository, answer the interactive
