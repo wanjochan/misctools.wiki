@@ -13,7 +13,8 @@ cat > env.sh <<TT1
 export VER_LSB_REL=$(lsb_release -sc)
 export VER_MYSQL_CLUSTER=7.6
 export VER_MYSQL=5.7
-export KEY_APT=8C718D3B5072E1F5
+#export KEY_APT=8C718D3B5072E1F5
+export KEY_APT=5072E1F5
 export SVRT_PORT=\$*
 export SVRT=\$HOME/server\$SVRT_PORT
 export SVRT_SOFT=\$SVRT/soft
