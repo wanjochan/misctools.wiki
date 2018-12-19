@@ -154,6 +154,7 @@ cat >> $SVRT_RUN/php.ini <<LLL
 
 extension=mysqlnd.so
 extension=mysqli.so
+session.save_path="$SVRT_RUN"
 LLL
 source env.sh $SVRT_PORT && $SVRT_SOFT/usr/sbin/php-fpm$VER_PHPFPM -F --fpm-config $SVRT_SOFT/etc/php/$VER_PHPFPM/fpm/php-fpm.conf -d extension_dir="$SVRT_SOFT/usr/lib/php/20170718/" -c $SVRT_RUN/php.ini
 
