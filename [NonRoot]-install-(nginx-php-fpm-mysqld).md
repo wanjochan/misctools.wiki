@@ -6,7 +6,7 @@ export SVRT_PORT=8888
 
 cat > env.sh <<TT1
 export SVRT_PORT=\$*
-export SVRT=\$HOME/server\$SVRT_PORT
+export SVRT=/data/$USER/server\$SVRT_PORT
 export SVRT_SOFT=\$SVRT/soft
 export SVRT_RUN=\$SVRT/run
 export SVRT_WEB=\$SVRT-web
@@ -187,6 +187,13 @@ $SVRT_SOFT/usr/sbin/mysqld --no-defaults \
 #--datadir=/data/data$SVRT_PORT/datadir/ \
 #--initialize-insecure --user=$USER --explicit_defaults_for_timestamp
 #ls -al /data/data$SVRT_PORT/datadir/
+
+mkdir -p /data/data$SVRT_PORT/datadir/
+$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=/data/data$SVRT_PORT/datadir/ \
+--initialize-insecure --user=$USER --explicit_defaults_for_timestamp
 
 # start
 $SVRT_SOFT/usr/bin/mysqld_safe --no-defaults \
