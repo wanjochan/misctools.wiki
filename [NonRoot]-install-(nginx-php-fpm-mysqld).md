@@ -223,5 +223,32 @@ $SVRT_SOFT/usr/bin/mysqladmin \
 --user=root -p \
 variables
 
+##########
+# 
+SVRT_DATA=/data/$USER/data$SVRT_PORT/datadir/
+
+mkdir -p $SVRT_DATA
+
+$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=$SVRT_DATA \
+--initialize-insecure --user=$USER --explicit_defaults_for_timestamp
+
+# start
+$SVRT_SOFT/usr/bin/mysqld_safe --no-defaults \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=$SVRT_DATA \
+--secure-file-priv=$SVRT_RUN \
+-P $((SVRT_PORT+1)) \
+--user=$USER --explicit_defaults_for_timestamp
+
+# shutdown - ip
+$SVRT_SOFT/usr/bin/mysqladmin \
+--host=127.0.0.1 \
+--port=$((SVRT_PORT+1)) \
+--user=root -p \
+shutdown
+
 ```
 
