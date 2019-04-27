@@ -2,9 +2,21 @@
 
 * mysql_server_version represents the version of the MySQL Server on which the NDB Cluster release is based. For all NDB Cluster 7.5 and NDB Cluster 7.6 releases, this is “5.7”. ndb_engine_version is the version of the NDB storage engine used by this release of the NDB Cluster software.  For 8.0, their version should be merged.  Please take NOTES!!
 
+# init_db_cluster.sh
+
+@see file init_db_cluster.sh
+
 # setup (w- sudo)
 
 ```
+export SVRT_PORT=$*
+if [ "" = "$SVRT_PORT" ]
+then
+	echo init_db need SVRT_PORT
+	exit
+fi
+
+
 # build asc for mysql
 cat > mysql_pubkey.asc <<KK
 -----BEGIN PGP PUBLIC KEY BLOCK-----
