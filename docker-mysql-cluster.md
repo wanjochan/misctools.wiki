@@ -1,6 +1,6 @@
 mysql_server_version represents the version of the MySQL Server on which the NDB Cluster release is based. For all NDB Cluster 7.5 and NDB Cluster 7.6 releases, this is “5.7”. ndb_engine_version is the version of the NDB storage engine used by this release of the NDB Cluster software.  For 8.0, their version should be merged.  Please take NOTES!!
 
-# setup
+# setup (partially need sudo)
 
 ```
 #export SVRT_PORT=8888
@@ -48,6 +48,8 @@ deb-src http://repo.mysql.com/apt/ubuntu/ ${VER_LSB_REL} mysql-cluster-${VER_MYS
 EEE
 cat /etc/apt/sources.list.d/mysql.list
 
+
+gpg --recv-keys ${KEY_APT}
 apt-key adv --keyserver pgp.mit.edu --recv-keys ${KEY_APT}
 apt-get update
 
