@@ -440,8 +440,69 @@ roUTAKClYAhZuX2nUNwH4vlEJQHDqYa5yQ==
 =ghXk
 -----END PGP PUBLIC KEY BLOCK-----
 KK
-)
 gpg --import mysql_pubkey.asc
+
+# prepare env
+cat > env.sh <<TT1
+export VER_LSB_REL=$(lsb_release -sc)
+export VER_MYSQL_CLUSTER=7.6
+export VER_MYSQL=5.7
+#export KEY_APT=8C718D3B5072E1F5
+export KEY_APT=5072E1F5
+export SVRT_PORT=\$*
+export SVRT=\$HOME/server\$SVRT_PORT
+export SVRT_SOFT=\$SVRT/soft
+export SVRT_RUN=\$SVRT/run
+export SVRT_WEB=\$SVRT-web
+#docker: map the folder to data in launch sh
+#export SVRT_DIR_DB=/data/data\$SVRT_PORT/datadir/
+#export SVRT_DIR_CLUSTER=/data/data\$SVRT_PORT/datadir/cluster/
+mkdir -p \$SVRT_RUN
+mkdir -p \$SVRT_WEB
+#export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="\$SVRT_SOFT/usr/lib/x86_64-linux-gnu:\$SVRT_SOFT/lib/x86_64-linux-gnu"
+export VER_PHPFPM=7.2
+export VER_MYSQLD=5.7
+#export VER_NGINX=
+TT1
+echo SVRT_SOFT=$SVRT_SOFT
+source env.sh $SVRT_PORT
+echo SVRT_PORT=$SVRT_PORT
+echo SVRT_SOFT=$SVRT_SOFT
+echo VER_PHPFPM=$VER_PHPFPM
+echo VER_MYSQLD=$VER_MYSQLD
+echo LD_LIBRARY_PATH=$LD_LIBRARY_PATH
+
+# download software
+cat > download_pkg.sh <<TTT
+apt-get download -o Dir::Etc::SourceList=$PWD/apt-mysql.list \$*
+TTT
+cat download_pkg.sh
+sh download_pkg.sh mysql-client
+sh download_pkg.sh mysql-server
+sh download_pkg.sh mysql-cluster-community-server
+sh download_pkg.sh mysql-cluster-community-management-server
+sh download_pkg.sh mysql-cluster-community-client
+sh download_pkg.sh mysql-cluster-community-data-node
+ls -al *.deb
+
+for f in *.deb ; do
+dpkg -x $f $SVRT_SOFT
+done
+echo SVRT_SOFT=$SVRT_SOFT
+#ls $SVRT_SOFT
+sed "s#^lc-messages-dir\s*=.*#lc-messages-dir=$SVRT_SOFT/usr/share/mysql#g" -i  $SVRT_SOFT/etc/mysql/mysql.conf.d/mysqld.cnf
+ls -al $SVRT_SOFT/usr/bin/mysqld_safe
+$SVRT_SOFT/usr/bin/mysqld_safe --help
+
+$SVRT_SOFT/usr/sbin/mysqld --no-defaults \
+--lc-messages-dir=$SVRT_SOFT/usr/share/mysql \
+--socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+--datadir=/data/data$SVRT_PORT/datadir/ \
+--secure-file-priv=$SVRT_RUN \
+--user=$USER --explicit_defaults_for_timestamp \
+--verbose --help
+
 ```
 
 # setup (old notes, partially need sudo)
