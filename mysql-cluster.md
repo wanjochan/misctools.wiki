@@ -6,6 +6,16 @@
 
 @see file init_db_cluster.sh
 
+# start db in mode cluster
+
+```
+$SVRT_SOFT/usr/bin/mysqld_safe --no-defaults \
+> --socket=$SVRT_RUN/mysql$SVRT_PORT.sock \
+> --datadir=/data/data$SVRT_PORT/datadir/ \
+> --secure-file-priv=$SVRT_RUN \
+> -P $((SVRT_PORT+1)) \
+> --user=$USER --ndbcluster --ndb-connectstring=127.0.0.1
+```
 
 # setup (deprecated notes, partially need sudo, delete soon...)
 
